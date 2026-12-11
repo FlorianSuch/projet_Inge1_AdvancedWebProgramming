@@ -1,0 +1,332 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #FFF0F3;
+  color: #241e30;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+
+#app > :not(.stickers-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+.stickers-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background-sticker {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(216, 180, 254, 0.85));
+}
+
+main {
+  flex: 1;
+}
+
+/* Barre de navigation avec logo */
+.navbar {
+  background-color: #C8B6FF;
+  background-image: url("images/Arcenciel.jpg");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  padding: 0.85rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.nav-logo {
+  height: 46px;
+  width: 46px;
+  object-fit: cover;
+  background-color: #ffffff;
+  border: 2px solid #e9d5ff;
+  display: block;
+}
+
+.navbar h1 {
+  font-size: 1.3rem;
+}
+
+.navbar nav a {
+  color: #f3e8ff;
+  text-decoration: none;
+  margin-left: 1rem;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  background-color: #7e22ce;
+}
+
+.container {
+  max-width: 1020px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.subtitle {
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  color: #554b68;
+}
+
+/* Page 1 : 6 carrés sans arrondis */
+.pony-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.6rem;
+}
+
+.pony-square {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 1.1rem;
+  border: 4px solid;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.pony-square.is-hovered {
+  transform: translateY(-6px);
+}
+
+.square-photo-box {
+  width: 150px;
+  height: 150px;
+  border: 3px solid;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+  background-color: #ffffff;
+}
+
+.pony-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pony-name {
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.pony-element {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #362f45;
+}
+
+/* Page 2 : Rectangles / Rubans sobres */
+.controls-bar {
+  max-width: 960px;
+  width: calc(100% - 2rem);
+  margin: 1.5rem auto 0;
+  padding: 0.85rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid #d8cde8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-toggle,
+.btn-back {
+  background-color: #7e22ce;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-toggle:hover,
+.btn-back:hover {
+  background-color: #6b21a8;
+}
+
+.ribbons-wrapper {
+  max-width: 960px;
+  width: 100%;
+  margin: 1.8rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.pony-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.6rem 1.8rem;
+  scroll-margin-top: 20px;
+}
+
+.pony-ribbon:target {
+  outline: 3px solid #3b1d5e;
+}
+
+.ribbon-portrait-box {
+  flex-shrink: 0;
+  width: 140px;
+  height: 140px;
+  border: 2px solid;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.ribbon-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ribbon-content {
+  flex: 1;
+}
+
+.ribbon-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.ribbon-header h2 {
+  font-size: 1.6rem;
+}
+
+.element-badge {
+  color: #ffffff;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ribbon-description {
+  background-color: #ffffff;
+  border: 1px solid #e6e0ee;
+  padding: 0.75rem 1rem;
+  line-height: 1.5;
+  margin-bottom: 0.9rem;
+}
+
+.traits-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.traits-list li {
+  background-color: #ffffff;
+  border: 1px solid;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.extra-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  background-color: #ffffff;
+  border: 1px solid #e6e0ee;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.hidden-note {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.back-wrapper {
+  text-align: center;
+  padding: 0.5rem 0 2rem;
+}
+
+/* Footer avec crédits et copyright */
+.site-footer {
+  background-color: #C8B6FF;
+  background-image: url("images/Arcenciel.jpg");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #f3e8ff;
+  text-align: center;
+  padding: 1.2rem 1.5rem;
+  margin-top: auto;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.site-footer .copyright {
+  font-size: 0.84rem;
+  color: #d8b4fe;
+}
+
+@media (max-width: 650px) {
+  .pony-ribbon {
+    flex-direction: column;
+    text-align: center;
+  }
+  .ribbon-header,
+  .traits-list,
+  .extra-meta {
+    justify-content: center;
+  }
+}
