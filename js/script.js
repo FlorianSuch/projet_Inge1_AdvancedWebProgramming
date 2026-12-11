@@ -2,7 +2,7 @@ const app = Vue.createApp({
   data() {
     return {
       siteTitle: 'My Little Pony: Mane Six Guide',
-      logoImage: 'images/LogoMLP.jpg',
+      logoImage: 'img/LogoMLP.jpg',
       groupMembers: 'Romain, Ethan, Eliz & Florian',
       currentYear: 2026,
       hoveredIndex: null,
@@ -14,7 +14,7 @@ const app = Vue.createApp({
           element: 'Element of Magic',
           species: 'Alicorn',
           symbol: '✦',
-          image: 'images/Sparkle.jpg',
+          image: 'img/Sparkie.jpg',
           cardBg: '#f3e8ff',
           accentColor: '#7e22ce',
           ribbonBg: '#faf7fd',
@@ -30,7 +30,7 @@ const app = Vue.createApp({
           element: 'Element of Loyalty',
           species: 'Pegasus',
           symbol: '⚡',
-          image: 'images/Rainbow_Dash.jpg',
+          image: 'img/Rainbow_Dash.jpg',
           cardBg: '#e0f2fe',
           accentColor: '#0369a1',
           ribbonBg: '#f4f9fd',
@@ -46,7 +46,7 @@ const app = Vue.createApp({
           element: 'Element of Laughter',
           species: 'Earth Pony',
           symbol: '🎈',
-          image: 'images/Pinkie_Pie.jpg',
+          image: 'img/Pinkie_Pie.jpg',
           cardBg: '#fce7f3',
           accentColor: '#be185d',
           ribbonBg: '#fdf6fa',
@@ -62,7 +62,7 @@ const app = Vue.createApp({
           element: 'Element of Generosity',
           species: 'Unicorn',
           symbol: '💎',
-          image: 'images/Rarity.jpg',
+          image: 'img/Rarity.jpg',
           cardBg: '#faf5ff',
           accentColor: '#6b21a8',
           ribbonBg: '#f9f7fc',
@@ -78,7 +78,7 @@ const app = Vue.createApp({
           element: 'Element of Honesty',
           species: 'Earth Pony',
           symbol: '🍎',
-          image: 'images/Applejack.jpg',
+          image: 'img/Applejack.jpg',
           cardBg: '#ffedd5',
           accentColor: '#b45309',
           ribbonBg: '#fdf8f3',
@@ -94,7 +94,7 @@ const app = Vue.createApp({
           element: 'Element of Kindness',
           species: 'Pegasus',
           symbol: '🦋',
-          image: 'images/Fluttershy.jpg',
+          image: 'img/Fluttershy.jpg',
           cardBg: '#fefce8',
           accentColor: '#a16207',
           ribbonBg: '#fcfbf4',
@@ -198,11 +198,11 @@ function renderBackgroundStickers() {
   const clearanceY = document.documentElement.clientHeight * 0.01;
   const desiredStickersPerSide = content.classList.contains('container') ? 18 : 36;
   const stickerImages = [
-    'images/StickersCoeur.png',
-    'images/StickersArcenciel.png',
-    'images/StickersCupcake.png',
-    'images/StickersEclair.png',
-    'images/StickersSpike.png'
+    'img/StickersCoeur.png',
+    'img/StickersArcenciel.png',
+    'img/StickersCupcake.png',
+    'img/StickersEclair.png',
+    'img/StickersSpike.png'
   ];
   const padding = 8;
   const topBoundary = document.querySelector('.navbar').getBoundingClientRect().bottom -

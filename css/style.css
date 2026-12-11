@@ -53,7 +53,7 @@ main {
 /* Barre de navigation avec logo */
 .navbar {
   background-color: #C8B6FF;
-  background-image: url("images/Arcenciel.jpg");
+  background-image: url("img/Arcenciel.jpg");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -302,7 +302,7 @@ main {
 /* Footer avec crédits et copyright */
 .site-footer {
   background-color: #C8B6FF;
-  background-image: url("images/Arcenciel.jpg");
+  background-image: url("img/Arcenciel.jpg");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
