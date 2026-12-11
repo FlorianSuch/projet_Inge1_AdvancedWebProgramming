@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equestria Archives — The Mane Six</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div class="stickers-layer" aria-hidden="true"></div>
+    <header class="navbar">
+      <a href="index.html" class="brand-box">
+        <img :src="logoImage" alt="My Little Pony Fan Club Logo" class="nav-logo" />
+        <h1>{{ siteTitle }}</h1>
+      </a>
+      <nav>
+        <a href="index.html" class="active">Gallery</a>
+        <a href="characters.html">Character Ribbons</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <p class="subtitle">Click any character square to jump directly to their ribbon.</p>
+
+      <div class="pony-grid">
+        <a
+          v-for="(pony, index) in ponies"
+          :key="pony.id"
+          :href="'characters.html#' + pony.id"
+          class="pony-square"
+          :class="{ 'is-hovered': hoveredIndex === index }"
+          :style="{
+            backgroundColor: pony.cardBg,
+            borderColor: pony.accentColor
+          }"
+          @mouseover="setHovered(index)"
+          @mouseleave="clearHovered"
+        >
+          <div class="square-photo-box" :style="{ borderColor: pony.accentColor }">
+            <img :src="pony.image" :alt="pony.name" class="pony-photo" />
+          </div>
+
+          <h2 class="pony-name" :style="{ color: pony.accentColor }">{{ pony.name }}</h2>
+          <span class="pony-element">{{ pony.element }}</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="credits">Created by <strong>{{ groupMembers }}</strong></p>
+      <p class="copyright"> {{ currentYear }} My Little Pony Fan Club Project. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
